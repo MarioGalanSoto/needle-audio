@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Automatically detect and save authorized music links locally.">
+  <title>Needle / Audio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <button class="wordmark" type="button" data-view="download" aria-label="Open downloader">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Needle<span class="wordmark-muted"> / Audio</span></span>
+    </button>
+
+    <nav class="nav-tabs" aria-label="App modules">
+      <button class="nav-tab is-active" type="button" data-view="download"><span class="nav-dot"></span>Download</button>
+      <button class="nav-tab" type="button" data-view="folders"><span class="nav-dot"></span>Folders</button>
+    </nav>
+
+    <div class="connection" id="connection" title="Local downloader status">
+      <span class="connection-dot"></span><span id="connection-text">Checking</span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="module download-module is-active" id="download-module" aria-labelledby="download-heading">
+      <div class="module-heading">
+        <div>
+          <p class="eyebrow"><span></span>NEW DOWNLOAD</p>
+          <h1 id="download-heading">Unleash your<br><em>music library.</em></h1>
+        </div>
+        <div class="format-badge"><span>FORMAT</span><strong>MP3</strong></div>
+      </div>
+
+      <form id="download-form" class="download-form">
+        <label for="url">Music link</label>
+        <div class="url-row">
+          <span class="link-glyph" aria-hidden="true">↗</span>
+          <input id="url" name="url" type="url" inputmode="url" placeholder="Paste a track or playlist URL" autocomplete="url" required>
+          <button class="download-button" id="download-button" type="submit"><span>Download</span><b aria-hidden="true">→</b></button>
+          <button class="open-folder-button" id="open-folder-button" type="button" hidden><span>Open track folder</span><b aria-hidden="true">↗</b></button>
+        </div>
+      </form>
+
+      <div class="download-results" id="download-results">
+        <section class="status-card" aria-live="polite">
+          <div class="status-top">
+            <span id="detected-label">READY</span>
+            <span id="status-chip">Waiting</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+          <p id="status-message">Paste a link to begin</p>
+        </section>
+
+        <section class="media-card" id="media-card" aria-label="Download details">
+          <div class="media-artwork">
+            <div class="media-art-placeholder" id="media-art-placeholder" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <img id="media-image" alt="" hidden>
+          </div>
+          <div class="media-copy">
+            <div class="media-card-topline">
+              <span class="media-kind" id="media-kind">PREVIEW</span>
+              <span class="media-state" id="media-state">Ready</span>
+            </div>
+            <h2 class="media-title" id="media-title">No item selected</h2>
+            <p class="media-creator" id="media-creator">Paste a music link to see its details.</p>
+            <div class="media-details" id="media-details"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="setup-panel" id="setup-panel" aria-labelledby="setup-heading" hidden>
+        <div class="setup-heading-row">
+          <div>
+            <p class="eyebrow"><span></span>ONE-TIME SETUP</p>
+            <h2 id="setup-heading">A couple of tools are needed</h2>
+          </div>
+          <button class="setup-recheck" id="setup-recheck" type="button">Check again</button>
+        </div>
+        <p class="setup-summary" id="setup-summary">Checking required tools...</p>
+        <div class="setup-checks">
+          <div><span>yt-dlp</span><strong id="yt-dlp-status">Checking</strong></div>
+          <div><span>FFmpeg</span><strong id="ffmpeg-status">Checking</strong></div>
+        </div>
+        <details class="setup-instructions">
+          <summary>Show setup steps</summary>
+          <ol id="setup-steps"></ol>
+        </details>
+      </section>
+      <p class="local-notice" id="local-notice" hidden>Start the local app with <code>python3 app.py</code> (Windows: <code>py app.py</code>) to connect this page to your computer.</p>
+    </section>
+
+    <section class="module folders-module" id="folders-module" aria-labelledby="folders-heading">
+      <div class="folders-heading">
+        <div>
+          <p class="eyebrow"><span></span>LIBRARY SETTINGS</p>
+          <h2 id="folders-heading">Folder configuration</h2>
+        </div>
+        <button class="close-module" type="button" data-view="download" aria-label="Close folders">×</button>
+      </div>
+
+      <form id="settings-form" class="folder-form">
+        <article class="folder-card">
+          <div class="folder-card-icon" aria-hidden="true"><span></span></div>
+          <div class="folder-card-copy">
+            <label for="mix-dir">SINGLE TRACKS</label>
+            <input id="mix-dir" name="mix-dir" type="text" spellcheck="false" placeholder="Choose a folder">
+          </div>
+          <div class="folder-actions">
+            <button class="folder-default" type="button" data-kind="mix">Use default</button>
+            <button class="folder-picker" type="button" data-kind="mix" title="Choose MIX folder">Choose folder</button>
+          </div>
+        </article>
+
+        <article class="folder-card">
+          <div class="folder-card-icon playlist-folder" aria-hidden="true"><span></span></div>
+          <div class="folder-card-copy">
+            <label for="playlist-dir">PLAYLISTS</label>
+            <input id="playlist-dir" name="playlist-dir" type="text" spellcheck="false" placeholder="Choose a parent folder">
+          </div>
+          <div class="folder-actions">
+            <button class="folder-default" type="button" data-kind="playlist">Use default</button>
+            <button class="folder-picker" type="button" data-kind="playlist" title="Choose playlist parent folder">Choose folder</button>
+          </div>
+        </article>
+
+        <div class="folder-summary">
+          <span><i class="summary-dot mix-dot"></i>Tracks → folder / MIX</span>
+          <span><i class="summary-dot playlist-dot"></i>Playlists → folder / playlist name</span>
+        </div>
+
+        <button class="save-button" id="save-settings" type="submit"><span>Save configuration</span><b aria-hidden="true">→</b></button>
+        <p class="settings-message" id="settings-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <dialog class="retry-dialog" id="retry-dialog" aria-labelledby="retry-heading">
+    <div class="retry-dialog-content">
+      <p class="eyebrow"><span></span>DOWNLOAD FAILED</p>
+      <h2 id="retry-heading">Try that download again?</h2>
+      <p class="retry-description" id="retry-description">The download failed.</p>
+      <p class="retry-cleanup">Files created by the failed attempt will be removed before retrying.</p>
+      <p class="retry-message" id="retry-message" role="status"></p>
+      <div class="retry-actions">
+        <button class="retry-cancel" id="retry-cancel" type="button">Not now</button>
+        <button class="retry-confirm" id="retry-confirm" type="button">Remove failed files &amp; retry</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <span>NEEDLE / AUDIO</span>
+    <span>LOCAL · PRIVATE · AUTHORIZED</span>
+  </footer>
+</body>
+</html>
