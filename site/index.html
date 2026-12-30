@@ -29,7 +29,7 @@
       <button class="nav-tab" type="button" data-view="folders"><span class="nav-dot"></span>Folders</button>
     </nav>
 
-    <button class="setup-button" id="setup-button" type="button"><span aria-hidden="true">+</span> Setup</button>
+    <button class="setup-button" id="setup-button" type="button"><span aria-hidden="true">+</span><span class="setup-label">Setup</span></button>
 
     <div class="connection" id="connection" title="Local downloader status">
       <span class="connection-dot"></span><span id="connection-text">Checking</span>
@@ -90,13 +90,17 @@
             <h2 id="static-heading">Run Needle / Audio on your computer</h2>
           </div>
         </div>
-        <p class="setup-summary">GitHub Pages is only the interface preview. It cannot run yt-dlp or FFmpeg, access local folders, or save files.</p>
+        <p class="setup-summary">GitHub Pages is only the interface preview. It cannot run setup, access local folders, or save files.</p>
+        <a class="setup-package-button" id="setup-package-button" href="https://codeload.github.com/mariogalansoto/needle-audio/zip/refs/heads/main" download="Needle-Audio.zip">
+          <span><small>COMPLETE LOCAL APP</small><strong>Download setup package</strong></span>
+          <b aria-hidden="true">↓</b>
+        </a>
         <details class="setup-instructions" open>
-          <summary>How to enable downloads</summary>
+          <summary>What to do after downloading</summary>
           <ol>
-            <li>Windows: download or clone the repository, then double-click <code>Start Needle Audio.bat</code>. It creates the private Python environment and installs yt-dlp.</li>
-            <li>Linux/macOS: download or clone the repository, open a terminal in the folder, and run <code>bash setup-linux.sh</code>. It creates the environment and installs available dependencies.</li>
-            <li>Keep the local app running and open <a href="http://127.0.0.1:8765" target="_blank" rel="noreferrer">http://127.0.0.1:8765</a>.</li>
+            <li id="static-platform-step"><strong>Windows:</strong> unzip the downloaded folder, then double-click <code>Start Needle Audio.bat</code>.</li>
+            <li>The setup script creates the app environment and installs what it can automatically. No source-code or terminal knowledge is required on Windows.</li>
+            <li>Keep the local app open, then open <a href="http://127.0.0.1:8765" target="_blank" rel="noreferrer">http://127.0.0.1:8765</a> to download music.</li>
           </ol>
         </details>
         <div class="static-guide-actions">

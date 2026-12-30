@@ -259,6 +259,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outl
   .module-heading h1 { font-size: 40px; }
   .format-badge { display: none; }
   .footer span:last-child { display: none; }
+  .setup-button { min-width: 42px; width: 42px; height: 42px; padding: 0; justify-content: center; }
+  .setup-button .setup-label { display: none; }
+  .setup-package-button { min-height: 76px; }
 }
 
 body { font-size: 17px; }
@@ -343,6 +346,12 @@ body { font-size: 17px; }
 
 .setup-button { min-height: 36px; padding: 0 13px; display: flex; align-items: center; gap: 7px; border: 1px solid rgba(112, 216, 255, .18); border-radius: 999px; color: #b7e5ed; background: rgba(112, 216, 255, .07); cursor: pointer; font: 800 11px var(--mono); }
 .setup-button:hover { border-color: rgba(112, 216, 255, .35); background: rgba(112, 216, 255, .11); }
+.setup-package-button { min-height: 82px; margin-top: 18px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(112, 216, 255, .38); border-radius: 16px; color: #09151d; background: linear-gradient(135deg, #70d8ff, #72cda2); box-shadow: 0 16px 36px rgba(82, 187, 177, .12); text-decoration: none; }
+.setup-package-button span { display: grid; gap: 3px; }
+.setup-package-button small { font: 800 9px var(--mono); letter-spacing: .12em; opacity: .68; }
+.setup-package-button strong { font-size: 17px; }
+.setup-package-button b { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(9, 21, 29, .16); border-radius: 12px; font-size: 22px; }
+.setup-package-button:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .static-guide-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .setup-recheck.static-guide-link { margin-top: 16px; text-decoration: none; }
 .static-panel .setup-instructions a { margin-left: 4px; }

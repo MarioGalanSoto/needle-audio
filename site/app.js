@@ -16,6 +16,7 @@ const retryConfirm = document.querySelector("#retry-confirm");
 const setupPanel = document.querySelector("#setup-panel");
 const staticPanel = document.querySelector("#static-panel");
 const setupButton = document.querySelector("#setup-button");
+const staticPlatformStep = document.querySelector("#static-platform-step");
 const setupSummary = document.querySelector("#setup-summary");
 const ytDlpStatus = document.querySelector("#yt-dlp-status");
 const ffmpegStatus = document.querySelector("#ffmpeg-status");
