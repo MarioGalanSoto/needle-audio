@@ -14,6 +14,8 @@ const retryMessage = document.querySelector("#retry-message");
 const retryCancel = document.querySelector("#retry-cancel");
 const retryConfirm = document.querySelector("#retry-confirm");
 const setupPanel = document.querySelector("#setup-panel");
+const staticPanel = document.querySelector("#static-panel");
+const setupButton = document.querySelector("#setup-button");
 const setupSummary = document.querySelector("#setup-summary");
 const ytDlpStatus = document.querySelector("#yt-dlp-status");
 const ffmpegStatus = document.querySelector("#ffmpeg-status");
@@ -55,13 +57,15 @@ document.querySelectorAll("[data-view]").forEach((control) => {
 async function checkLocalApp() {
   if (!isLocalHost) {
     setupPanel.hidden = true;
-    connectionText.textContent = "Static";
+    staticPanel.hidden = false;
+    connectionText.textContent = "Static preview";
     localNotice.hidden = false;
     downloadButton.disabled = true;
     saveSettingsButton.disabled = true;
-    statusMessage.textContent = "Open the local app to enable downloads";
+    statusMessage.textContent = "Downloads are available only from the local app";
     return;
   }
+  staticPanel.hidden = true;
   try {
     const health = await fetch("/api/health");
     if (!health.ok) throw new Error("Local app unavailable");
@@ -293,7 +297,7 @@ async function watchJob(jobId) {
     ? `Searching for a matching upload for track ${job.recovering_index} · ${Math.round(job.progress || 0)}% of collection`
     : job.total_items && job.current_item && job.status === "running"
       ? `Track ${job.current_item} of ${job.total_items} · ${Math.round(job.progress || 0)}% of collection complete`
-    : job.message;
+      : job.message;
   showStatus(job.status, message, job.progress || 0);
   if (["done", "partial", "error"].includes(job.status)) {
     downloadButton.disabled = false;
@@ -410,3 +414,22 @@ openFolderButton.addEventListener("click", async () => {
 });
 
 checkLocalApp();
+
+setupButton.addEventListener("click", async () => {
+  if (!isLocalHost) {
+    staticPanel.hidden = false;
+    setupPanel.hidden = true;
+    window.scrollTo({ top: staticPanel.offsetTop, behavior: "smooth" });
+    return;
+  }
+
+  staticPanel.hidden = true;
+  await checkLocalApp();
+  if (setupPanel.hidden) {
+    setupSummary.textContent = "Everything is ready. Paste a link to start downloading.";
+    ytDlpStatus.textContent = "Ready";
+    ffmpegStatus.textContent = "Ready";
+  }
+  setupPanel.hidden = false;
+  window.scrollTo({ top: setupPanel.offsetTop, behavior: "smooth" });
+});

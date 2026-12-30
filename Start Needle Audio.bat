@@ -22,6 +22,15 @@ if errorlevel 1 (
   if errorlevel 1 goto setup_failed
 )
 
+where ffmpeg >nul 2>nul
+if errorlevel 1 (
+  where winget >nul 2>nul
+  if not errorlevel 1 (
+    echo FFmpeg was not found. Trying to install it with Windows Package Manager...
+    winget install --id Gyan.FFmpeg -e --accept-package-agreements --accept-source-agreements
+  )
+)
+
 echo Starting Needle / Audio. Keep this window open while using the app.
 "%PYTHON%" app.py
 if errorlevel 1 goto app_failed

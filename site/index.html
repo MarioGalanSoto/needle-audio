@@ -29,6 +29,8 @@
       <button class="nav-tab" type="button" data-view="folders"><span class="nav-dot"></span>Folders</button>
     </nav>
 
+    <button class="setup-button" id="setup-button" type="button"><span aria-hidden="true">+</span> Setup</button>
+
     <div class="connection" id="connection" title="Local downloader status">
       <span class="connection-dot"></span><span id="connection-text">Checking</span>
     </div>
@@ -80,6 +82,29 @@
           </div>
         </section>
       </div>
+
+      <section class="setup-panel static-panel" id="static-panel" aria-labelledby="static-heading" hidden>
+        <div class="setup-heading-row">
+          <div>
+            <p class="eyebrow"><span></span>LOCAL DOWNLOAD APP</p>
+            <h2 id="static-heading">Run Needle / Audio on your computer</h2>
+          </div>
+        </div>
+        <p class="setup-summary">GitHub Pages is only the interface preview. It cannot run yt-dlp or FFmpeg, access local folders, or save files.</p>
+        <details class="setup-instructions" open>
+          <summary>How to enable downloads</summary>
+          <ol>
+            <li>Windows: download or clone the repository, then double-click <code>Start Needle Audio.bat</code>. It creates the private Python environment and installs yt-dlp.</li>
+            <li>Linux/macOS: download or clone the repository, open a terminal in the folder, and run <code>bash setup-linux.sh</code>. It creates the environment and installs available dependencies.</li>
+            <li>Keep the local app running and open <a href="http://127.0.0.1:8765" target="_blank" rel="noreferrer">http://127.0.0.1:8765</a>.</li>
+          </ol>
+        </details>
+        <div class="static-guide-actions">
+          <a class="setup-recheck static-guide-link" href="https://github.com/mariogalansoto/needle-audio/blob/main/Start%20Needle%20Audio.bat" target="_blank" rel="noreferrer">Windows launcher</a>
+          <a class="setup-recheck static-guide-link" href="https://github.com/mariogalansoto/needle-audio/blob/main/setup-linux.sh" target="_blank" rel="noreferrer">Linux/macOS setup</a>
+          <a class="setup-recheck static-guide-link" href="https://github.com/mariogalansoto/needle-audio#windows-first-run" target="_blank" rel="noreferrer">Full setup guide</a>
+        </div>
+      </section>
 
       <section class="setup-panel" id="setup-panel" aria-labelledby="setup-heading" hidden>
         <div class="setup-heading-row">

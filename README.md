@@ -4,7 +4,7 @@ A local web interface for saving authorized track or playlist URLs as MP3. The l
 
 ## Publish on GitHub Pages
 
-GitHub Pages hosts only the static browser interface. It cannot run Python, yt-dlp or FFmpeg, access a visitor's folders, or save downloads to their computer. Use the local Windows launcher or local Python app for downloads.
+GitHub Pages hosts only the static browser interface. It cannot run Python, yt-dlp or FFmpeg, access a visitor's folders, or save downloads to their computer. GitHub Actions cannot enable those browser-side capabilities either: it runs in an isolated GitHub-hosted runner, not on the visitor's computer. Use the local Windows launcher or local setup script for downloads.
 
 1. Sign in to GitHub and create a repository. For the simplest first upload, leave **Add a README**, **Add .gitignore**, and **Choose a license** unchecked so the repository starts empty.
 2. Open a terminal in this project folder. If it is not already a Git repository, initialize it:
@@ -47,7 +47,7 @@ Python is the prerequisite to launch the local app. The setup panel can guide in
 
 1. Download and extract this repository, or clone it with Git. Keep the project folder somewhere writable.
 2. Install Python 3.9 or newer from [python.org](https://www.python.org/downloads/windows/). Use the standard installer and enable the Python launcher. If Python was already installed but `py` is not recognized, rerun the installer and enable the launcher, then open a new terminal.
-3. Double-click **Start Needle Audio.bat**. On first run it creates a private `.venv`, installs yt-dlp with its recommended extras, starts the app, and opens the page in your browser. Keep the console window open while using the app. No administrator access is needed for the venv or yt-dlp install.
+3. Double-click **Start Needle Audio.bat**. On first run it creates a private `.venv`, installs yt-dlp with its recommended extras, and tries to install FFmpeg through Windows Package Manager. It then starts the app and opens the page in your browser. Keep the console window open while using the app. No administrator access is needed for the private venv or yt-dlp install.
 4. If FFmpeg is missing, the page displays the **ONE-TIME SETUP** panel. Open **Show setup steps**, follow the FFmpeg download link, extract a Windows build, and add its `bin` folder (the folder containing `ffmpeg.exe`) to your user PATH.
 5. Close and reopen **Start Needle Audio.bat** after changing PATH, then press **Check again** in the setup panel. It should show yt-dlp and FFmpeg as ready.
 6. Paste a track or playlist URL. Tracks save to `Music/MIX`; playlists save in a folder named after the playlist. The Folders tab lets you change either destination.
@@ -62,11 +62,19 @@ If FFmpeg still shows missing, check that the PATH entry ends in `bin`, then clo
 
 ## Run locally on Linux/macOS
 
-Install Python 3.9+, yt-dlp and FFmpeg, then run:
+For the simplest setup, install Python 3.9+ and run:
 
 ```bash
 cd music-downloader
-python3 app.py
+chmod +x setup-linux.sh
+./setup-linux.sh
+```
+
+The script creates `.venv`, installs yt-dlp, attempts to install FFmpeg with the available system package manager, and starts the app. On systems requiring elevation it may ask for a password. To start later without rerunning setup:
+
+```bash
+cd music-downloader
+.venv/bin/python app.py
 ```
 
 The app opens http://127.0.0.1:8765. Keep the local process running while you use it; press `Ctrl+C` in its terminal to stop it. The setup panel explains missing yt-dlp/FFmpeg requirements, but cannot install Python because Python is needed to start the panel.
